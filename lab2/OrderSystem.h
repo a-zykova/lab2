@@ -52,7 +52,7 @@ private:
 
 public:
     explicit ShippingProxy(std::shared_ptr<IShippingStrategy> target,
-        std::set<std::string> regions = { "Москва", "Санкт-Петербург", "Иркутск", "Новосибирск" },
+        std::set<std::string> regions = { "Москва", "Санкт-Петербург", "Киров", "Новосибирск" },
         Weight maxWeight = Weight::fromKg(1500.0));
 
     std::string name() const override { return target_->name() + " (Proxy)"; }
@@ -206,4 +206,3 @@ public:
     Money customerBonuses(const std::string& customer) const;
     const std::vector<std::shared_ptr<Order>>& allOrders() const noexcept { return orders_; }
 };
-#pragma once

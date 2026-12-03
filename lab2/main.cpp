@@ -25,8 +25,9 @@ void printSeparator(const std::string& title) {
 }
 
 int main() {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(1251);
+    SetConsoleCP(1251);
+
 
     // Подготовка каталога товаров (из Лабораторной №1)
     Smartphone phone("iPhone 15 Pro", Money::fromRubles(110000.0), Quantity(10), Weight::fromKg(0.22));
@@ -42,7 +43,7 @@ int main() {
     // СЦЕНАРИЙ 1: Создание заказа, добавление позиций и процентная скидка
     // -------------------------------------------------------------------------
     printSeparator("СЦЕНАРИЙ 1: Создание заказа, позиции и скидка 10%");
-    auto order1 = center.createOrder("Анна Зыкова", "Иркутск");
+    auto order1 = center.createOrder("Анна Зыкова", "Киров");
     order1->subscribe(&auditListener);
 
     auto discount10 = std::make_shared<ItemsPercentPromotion>(10);
